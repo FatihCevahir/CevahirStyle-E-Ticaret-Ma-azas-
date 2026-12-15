@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CevahirStyle | Lüks Moda, Giyim, Ayakkabı & Aksesuar Butiği</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            cream: '#FAF8F5',
+                            sand: '#F2EDE4',
+                            charcoal: '#1A1817',
+                            muted: '#6E6A63',
+                            gold: '#B8925A',
+                            goldDark: '#9A7642',
+                            terracotta: '#C86D51',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-gold selection:text-white">
+
+    <!-- Üst Duyuru Bandı -->
+    <div class="bg-brand-charcoal text-brand-cream text-xs sm:text-sm py-2.5 px-4 text-center tracking-wide">
+        <span class="font-medium text-brand-gold">YENİ SEZON KOLEKSİYONU:</span> 2.000 ₺ ve üzeri <span class="underline decoration-brand-gold">Ücretsiz Kargo</span> • Sepette <span class="font-bold text-brand-gold">CEVAHIR10</span> koduyla %10 İndirim!
+    </div>
+
+    <!-- Navigasyon Çubuğu (Header) -->
+    <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-stone-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                
+                <!-- Marka Logosu -->
+                <button onclick="navigateTo('Ana Sayfa')" class="flex items-center gap-2.5 group shrink-0 text-left">
+                    <div class="w-9 h-9 rounded-full bg-brand-charcoal text-brand-cream flex items-center justify-center font-serif text-lg font-bold tracking-tighter group-hover:bg-brand-gold transition-colors">
+                        CS
+                    </div>
+                    <span class="font-serif text-xl sm:text-2xl xl:text-3xl font-semibold tracking-tight text-brand-charcoal">
+                        Cevahir<span class="text-brand-gold italic font-normal">Style</span>
+                    </span>
+                </button>
+
+                <!-- Masaüstü 6 Kategori + Ana Sayfa Linkleri -->
+                <nav id="desktop-nav" class="hidden xl:flex items-center gap-5 text-[13px] font-medium text-brand-muted">
+                    <button onclick="navigateTo('Ana Sayfa')" data-page="Ana Sayfa" class="nav-link text-brand-charcoal border-b-2 border-brand-gold pb-1 transition-colors">Ana Sayfa</button>
+                    <button onclick="navigateTo('Üst Giyim')" data-page="Üst Giyim" class="nav-link hover:text-brand-charcoal pb-1 border-b-2 border-transparent transition-colors">Üst Giyim</button>
+                    <button onclick="navigateTo('Dış Giyim')" data-page="Dış Giyim" class="nav-link hover:text-brand-charcoal pb-1 border-b-2 border-transparent transition-colors">Dış Giyim</button>
+                    <button onclick="navigateTo('Alt Giyim')" data-page="Alt Giyim" class="nav-link hover:text-brand-charcoal pb-1 border-b-2 border-transparent transition-colors">Alt Giyim</button>
+                    <button onclick="navigateTo('Elbise & Tulum')" data-page="Elbise & Tulum" class="nav-link hover:text-brand-charcoal pb-1 border-b-2 border-transparent transition-colors">Elbise & Tulum</button>
+                    <button onclick="navigateTo('Ayakkabı & Çanta')" data-page="Ayakkabı & Çanta" class="nav-link hover:text-brand-charcoal pb-1 border-b-2 border-transparent transition-colors">Ayakkabı & Çanta</button>
+                    <button onclick="navigateTo('Aksesuar & Takı')" data-page="Aksesuar & Takı" class="nav-link hover:text-brand-charcoal pb-1 border-b-2 border-transparent transition-colors">Aksesuar & Takı</button>
+                </nav>
+
+                <!-- Arama, Favoriler ve Sepet Aksiyonları -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Arama Kutusu -->
+                    <div class="relative hidden sm:block w-44 md:w-52">
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            oninput="handleSearch(this.value)"
+                            placeholder="Parça, renk veya stil ara..." 
+                            class="w-full bg-brand-sand/70 border border-stone-200 rounded-full py-2 pl-3.5 pr-9 text-xs sm:text-sm text-brand-charcoal placeholder-brand-muted focus:outline-none focus:border-brand-gold focus:bg-white transition-all"
+                        >
+                        <svg class="w-4 h-4 text-brand-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+
+                    <!-- Favoriler Butonu -->
+                    <button 
+                        onclick="toggleWishlistDrawer(true)" 
+                        aria-label="Favorilerim"
+                        class="relative p-2.5 rounded-full bg-brand-sand/80 hover:bg-brand-charcoal text-brand-charcoal hover:text-white transition-colors"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                        <span id="wishlist-badge" class="hidden absolute -top-1 -right-1 bg-brand-gold text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Sepet Butonu -->
+                    <button 
+                        onclick="toggleCart(true)" 
+                        aria-label="Sepeti Aç"
+                        class="relative flex items-center gap-2 bg-brand-charcoal hover:bg-brand-gold text-white px-4 py-2.5 rounded-full text-sm font-medium transition-all shadow-sm active:scale-95"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <span class="hidden md:inline">Sepetim</span>
+                        <span id="cart-badge" class="bg-brand-terracotta text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tablet/Mobil Yatay Kategori & Arama Çubuğu -->
+            <div class="xl:hidden pb-3 space-y-2.5">
+                <div class="sm:hidden relative">
+                    <input 
+                        type="text" 
+                        id="mobile-search-input"
+                        oninput="handleSearch(this.value)"
+                        placeholder="45 parçalık koleksiyonda ara..." 
+                        class="w-full bg-brand-sand/80 border border-stone-200 rounded-full py-2 pl-4 pr-10 text-sm focus:outline-none focus:border-brand-gold focus:bg-white"
+                    >
+                    <svg class="w-4 h-4 text-brand-muted absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-xs font-medium">
+                    <button onclick="navigateTo('Ana Sayfa')" data-page="Ana Sayfa" class="mobile-nav-link shrink-0 px-3.5 py-1.5 rounded-full bg-brand-charcoal text-white">Ana Sayfa</button>
+                    <button onclick="navigateTo('Üst Giyim')" data-page="Üst Giyim" class="mobile-nav-link shrink-0 px-3.5 py-1.5 rounded-full bg-brand-sand text-brand-charcoal">Üst Giyim</button>
+                    <button onclick="navigateTo('Dış Giyim')" data-page="Dış Giyim" class="mobile-nav-link shrink-0 px-3.5 py-1.5 rounded-full bg-brand-sand text-brand-charcoal">Dış Giyim</button>
+                    <button onclick="navigateTo('Alt Giyim')" data-page="Alt Giyim" class="mobile-nav-link shrink-0 px-3.5 py-1.5 rounded-full bg-brand-sand text-brand-charcoal">Alt Giyim</button>
+                    <button onclick="navigateTo('Elbise & Tulum')" data-page="Elbise & Tulum" class="mobile-nav-link shrink-0 px-3.5 py-1.5 rounded-full bg-brand-sand text-brand-charcoal">Elbise & Tulum</button>
+                    <button onclick="navigateTo('Ayakkabı & Çanta')" data-page="Ayakkabı & Çanta" class="mobile-nav-link shrink-0 px-3.5 py-1.5 rounded-full bg-brand-sand text-brand-charcoal">Ayakkabı & Çanta</button>
+                    <button onclick="navigateTo('Aksesuar & Takı')" data-page="Aksesuar & Takı" class="mobile-nav-link shrink-0 px-3.5 py-1.5 rounded-full bg-brand-sand text-brand-charcoal">Aksesuar & Takı</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================== -->
+    <!-- BÖLÜM 1: ANA SAYFA VİTRİNİ (Sadece 'Ana Sayfa' aktifken)   -->
+    <!-- ========================================================== -->
+    <div id="home-showcase">
+        <!-- Hero (Vitrin) Alanı -->
+        <section class="relative overflow-hidden bg-brand-sand">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- Sol Metin Alanı -->
+                    <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-stone-200 text-xs font-semibold tracking-wider uppercase text-brand-gold">
+                            <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+                            45 Parçalık Tam Gardırop Seçkisi
+                        </div>
+                        
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-brand-charcoal leading-[1.15]">
+                            Baştan Ayağa <span class="italic text-brand-gold font-normal">Kusursuz Zarafet</span>
+                        </h1>
+                        
+                        <p class="text-brand-muted text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            İpek bluzlardan palazzo pantolonlara, kaşmir kabanlardan el işçiliği deri ayakkabı ve çantalara kadar stilinizin tüm tamamlayıcıları CevahirStyle'da.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                            <a href="#koleksiyon" class="w-full sm:w-auto px-7 py-4 rounded-full bg-brand-charcoal hover:bg-brand-gold text-white font-medium text-sm tracking-wide transition-all shadow-md text-center">
+                                Tüm Koleksiyonu Keşfet
+                            </a>
+                            <button onclick="navigateTo('Alt Giyim')" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white hover:bg-stone-100 text-brand-charcoal border border-stone-300 font-medium text-sm tracking-wide transition-all">
+                                Yeni: Alt Giyim Seçkisi
+                            </button>
+                        </div>
+
+                        <!-- Güven Rozetleri -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-300/70 max-w-md mx-auto lg:mx-0 text-left">
+                            <div>
+                                <p class="font-serif text-xl font-bold text-brand-charcoal">6 Kategori</p>
+                                <p class="text-xs text-brand-muted">Tam Kombin Seçenekleri</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-xl font-bold text-brand-charcoal">24 Saat</p>
+                                <p class="text-xs text-brand-muted">Aynı Gün Kargo Çıkışı</p>
+                            </div>
+                            <div>
+                                <p class="font-serif text-xl font-bold text-brand-charcoal">14 Gün</p>
+                                <p class="text-xs text-brand-muted">Ücretsiz İade & Değişim</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Görsel Kolajı -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/4.3] max-w-lg mx-auto bg-stone-300">
+                            <img 
+                                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85" 
+                                alt="CevahirStyle Yeni Sezon Moda" 
+                                onerror="this.src='https://placehold.co/800x900/E5DDD0/1C1B19?text=CevahirStyle+Koleksiyon'"
+                                class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+                            >
+                            <!-- Yüzen Stil Kartı -->
+                            <div onclick="openQuickView(21)" class="cursor-pointer absolute bottom-5 left-5 right-5 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-stone-100 flex items-center gap-4 hover:border-brand-gold transition-colors">
+                                <div class="w-12 h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-gold shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-brand-gold">Yeni Kategori Yıldızı</p>
+                                    <p class="text-sm font-bold text-brand-charcoal">Roma Yüksek Bel Palazzo Pantolon</p>
+                                    <p class="text-xs text-brand-muted">İncelemek için tıklayın • 1.390 ₺</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6 Kategorilik Görsel Vitrin Grid -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-semibold uppercase tracking-widest text-brand-gold">Gardırobunuzu Tamamlayın</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-brand-charcoal mt-1">6 Özel Koleksiyon Sayfası</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. Üst Giyim -->
+                <div onclick="navigateTo('Üst Giyim')" class="group relative rounded-3xl overflow-hidden aspect-[4/3.2] cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80" alt="Üst Giyim" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                    <div class="absolute bottom-5 left-6 right-6 text-white flex items-end justify-between">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-widest text-brand-gold font-semibold">8 Parça • Bluz, Triko, Gömlek</span>
+                            <h3 class="font-serif text-2xl font-semibold mt-0.5">Üst Giyim</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center group-hover:bg-brand-gold transition-colors">→</span>
+                    </div>
+                </div>
+
+                <!-- 2. Dış Giyim -->
+                <div onclick="navigateTo('Dış Giyim')" class="group relative rounded-3xl overflow-hidden aspect-[4/3.2] cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80" alt="Dış Giyim" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                    <div class="absolute bottom-5 left-6 right-6 text-white flex items-end justify-between">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-widest text-brand-gold font-semibold">8 Parça • Trençkot, Blazer, Kaban</span>
+                            <h3 class="font-serif text-2xl font-semibold mt-0.5">Dış Giyim</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center group-hover:bg-brand-gold transition-colors">→</span>
+                    </div>
+                </div>
+
+                <!-- 3. Alt Giyim (YENİ) -->
+                <div onclick="navigateTo('Alt Giyim')" class="group relative rounded-3xl overflow-hidden aspect-[4/3.2] cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80" alt="Alt Giyim" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                    <div class="absolute bottom-5 left-6 right-6 text-white flex items-end justify-between">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-widest text-brand-gold font-semibold">8 Parça • Pantolon, Jean, Etek</span>
+                            <h3 class="font-serif text-2xl font-semibold mt-0.5">Alt Giyim</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center group-hover:bg-brand-gold transition-colors">→</span>
+                    </div>
+                </div>
+
+                <!-- 4. Elbise & Tulum -->
+                <div onclick="navigateTo('Elbise & Tulum')" class="group relative rounded-3xl overflow-hidden aspect-[4/3.2] cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80" alt="Elbise & Tulum" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                    <div class="absolute bottom-5 left-6 right-6 text-white flex items-end justify-between">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-widest text-brand-gold font-semibold">7 Parça • Midi, Gece & Tulum</span>
+                            <h3 class="font-serif text-2xl font-semibold mt-0.5">Elbise & Tulum</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center group-hover:bg-brand-gold transition-colors">→</span>
+                    </div>
+                </div>
+
+                <!-- 5. Ayakkabı & Çanta (YENİ) -->
+                <div onclick="navigateTo('Ayakkabı & Çanta')" class="group relative rounded-3xl overflow-hidden aspect-[4/3.2] cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80" alt="Ayakkabı & Çanta" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                    <div class="absolute bottom-5 left-6 right-6 text-white flex items-end justify-between">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-widest text-brand-gold font-semibold">7 Parça • Stiletto, Loafer, Deri Çanta</span>
+                            <h3 class="font-serif text-2xl font-semibold mt-0.5">Ayakkabı & Çanta</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center group-hover:bg-brand-gold transition-colors">→</span>
+                    </div>
+                </div>
+
+                <!-- 6. Aksesuar & Takı -->
+                <div onclick="navigateTo('Aksesuar & Takı')" class="group relative rounded-3xl overflow-hidden aspect-[4/3.2] cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80" alt="Aksesuar & Takı" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                    <div class="absolute bottom-5 left-6 right-6 text-white flex items-end justify-between">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-widest text-brand-gold font-semibold">7 Parça • Takı, Eşarp, Gözlük</span>
+                            <h3 class="font-serif text-2xl font-semibold mt-0.5">Aksesuar & Takı</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center group-hover:bg-brand-gold transition-colors">→</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- BÖLÜM 2: ÖZEL KATEGORİ SAYFA BANNER'I (Kategori seçiliyken) -->
+    <!-- ========================================================== -->
+    <section id="category-page-banner" class="hidden relative bg-brand-charcoal text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-35">
+            <img id="cat-banner-img" src="" alt="Kategori Banner" class="w-full h-full object-cover object-center">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-charcoal via-brand-charcoal/85 to-brand-charcoal/40"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+            <!-- Breadcrumb (Gezinti Yolu) -->
+            <nav class="flex items-center gap-2 text-xs text-stone-300 mb-4">
+                <button onclick="navigateTo('Ana Sayfa')" class="hover:text-brand-gold transition-colors">Ana Sayfa</button>
+                <span>/</span>
+                <span id="cat-breadcrumb" class="text-brand-gold font-semibold">Kategori</span>
+            </nav>
+
+            <div class="max-w-2xl space-y-3">
+                <span id="cat-banner-tag" class="inline-block px-3 py-1 rounded-full bg-brand-gold/20 border border-brand-gold/40 text-brand-gold text-xs font-semibold uppercase tracking-widest">
+                    Özel Seçki
+                </span>
+                <h1 id="cat-banner-title" class="font-serif text-4xl sm:text-5xl font-semibold text-white">
+                    Koleksiyon Başlığı
+                </h1>
+                <p id="cat-banner-desc" class="text-stone-300 text-sm sm:text-base leading-relaxed">
+                    Kategori açıklaması.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- BÖLÜM 3: ÜRÜN KOLEKSİYONU & GELİŞMİŞ FİLTRELER             -->
+    <!-- ========================================================== -->
+    <main id="koleksiyon" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        
+        <!-- Üst Başlık ve Sıralama -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-widest text-brand-gold">CevahirStyle Butik</span>
+                <h2 id="collection-title" class="font-serif text-3xl sm:text-4xl font-semibold text-brand-charcoal mt-1">Tüm Koleksiyon</h2>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-3">
+                <span id="product-count" class="text-sm text-brand-muted mr-2">45 ürün listeleniyor</span>
+                <select 
+                    id="sort-select" 
+                    onchange="handleSort(this.value)"
+                    class="bg-white border border-stone-200 rounded-xl px-4 py-2.5 text-sm text-brand-charcoal focus:outline-none focus:border-brand-gold cursor-pointer"
+                >
+                    <option value="featured">Önerilen Sıralama</option>
+                    <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+                    <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Alt Kategori Hızlı Seçim Çipleri (Dinamik) -->
+        <div id="subcategory-bar" class="flex items-center gap-2 overflow-x-auto pb-4 mb-4 no-scrollbar">
+            <!-- JS ile aktif kategoriye göre alt türler (Pantolon, Etek, Stiletto vb.) yüklenir -->
+        </div>
+
+        <!-- Gelişmiş Filtre Çubuğu (Beden/Numara, Renk ve Fiyat Aralığı) -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200/80 mb-8 space-y-4 shadow-2xs">
+            
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Beden & Ayakkabı Numarası Filtresi -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-muted mr-1.5">Beden / No:</span>
+                    <button onclick="filterBySize('Tümü')" data-size-filter="Tümü" class="size-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-charcoal text-white transition-colors">Tümü</button>
+                    <button onclick="filterBySize('XS')" data-size-filter="XS" class="size-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-cream text-brand-charcoal hover:bg-brand-sand transition-colors">XS</button>
+                    <button onclick="filterBySize('S')" data-size-filter="S" class="size-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-cream text-brand-charcoal hover:bg-brand-sand transition-colors">S</button>
+                    <button onclick="filterBySize('M')" data-size-filter="M" class="size-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-cream text-brand-charcoal hover:bg-brand-sand transition-colors">M</button>
+                    <button onclick="filterBySize('L')" data-size-filter="L" class="size-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-cream text-brand-charcoal hover:bg-brand-sand transition-colors">L</button>
+                    <button onclick="filterBySize('XL')" data-size-filter="XL" class="size-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-cream text-brand-charcoal hover:bg-brand-sand transition-colors">XL</button>
+                    <span class="text-stone-300 mx-0.5">|</span>
+                    <button onclick="filterBySize('36')" data-size-filter="36" class="size-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-cream text-brand-charcoal hover:bg-brand-sand transition-colors">36</button>
+                    <button onclick="filterBySize('37')" data-size-filter="37" class="size-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-cream text-brand-charcoal hover:bg-brand-sand transition-colors">37</button>
+                    <button onclick="filterBySize('38')" data-size-filter="38" class="size-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-cream text-brand-charcoal hover:bg-brand-sand transition-colors">38</button>
+                    <button onclick="filterBySize('39')" data-size-filter="39" class="size-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-cream text-brand-charcoal hover:bg-brand-sand transition-colors">39</button>
+                    <button onclick="filterBySize('40')" data-size-filter="40" class="size-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-cream text-brand-charcoal hover:bg-brand-sand transition-colors">40</button>
+                    <span class="text-stone-300 mx-0.5">|</span>
+                    <button onclick="filterBySize('Standart')" data-size-filter="Standart" class="size-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-cream text-brand-charcoal hover:bg-brand-sand transition-colors">Standart</button>
+                </div>
+
+                <!-- Fiyat Aralığı Filtresi -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-muted">Fiyat:</span>
+                    <select id="price-filter-select" onchange="filterByPrice(this.value)" class="bg-brand-cream border border-stone-200 rounded-lg px-3 py-1.5 text-xs font-semibold text-brand-charcoal focus:outline-none focus:border-brand-gold cursor-pointer">
+                        <option value="all">Tüm Fiyatlar</option>
+                        <option value="0-1000">1.000 ₺ ve Altı</option>
+                        <option value="1000-2000">1.000 ₺ – 2.000 ₺</option>
+                        <option value="2000-99999">2.000 ₺ ve Üzeri</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Renk Filtresi Satırı -->
+            <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-muted mr-1">Renk:</span>
+                    <button onclick="filterByColor('Tümü')" data-color-filter="Tümü" class="color-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-charcoal text-white transition-colors">Tümü</button>
+                    <button onclick="filterByColor('Siyah')" data-color-filter="Siyah" class="color-filter-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-brand-cream border border-stone-200 hover:border-brand-gold transition-all">
+                        <span class="w-3 h-3 rounded-full bg-neutral-900 inline-block"></span> Siyah
+                    </button>
+                    <button onclick="filterByColor('Bej')" data-color-filter="Bej" class="color-filter-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-brand-cream border border-stone-200 hover:border-brand-gold transition-all">
+                        <span class="w-3 h-3 rounded-full bg-[#D8C7B0] inline-block"></span> Bej
+                    </button>
+                    <button onclick="filterByColor('Beyaz')" data-color-filter="Beyaz" class="color-filter-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-brand-cream border border-stone-200 hover:border-brand-gold transition-all">
+                        <span class="w-3 h-3 rounded-full bg-white border border-stone-300 inline-block"></span> Ekru/Beyaz
+                    </button>
+                    <button onclick="filterByColor('Kahve')" data-color-filter="Kahve" class="color-filter-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-brand-cream border border-stone-200 hover:border-brand-gold transition-all">
+                        <span class="w-3 h-3 rounded-full bg-[#6F4E37] inline-block"></span> Kahve/Taba
+                    </button>
+                    <button onclick="filterByColor('Bordo')" data-color-filter="Bordo" class="color-filter-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-brand-cream border border-stone-200 hover:border-brand-gold transition-all">
+                        <span class="w-3 h-3 rounded-full bg-[#6B1D2F] inline-block"></span> Bordo
+                    </button>
+                    <button onclick="filterByColor('Lacivert')" data-color-filter="Lacivert" class="color-filter-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-brand-cream border border-stone-200 hover:border-brand-gold transition-all">
+                        <span class="w-3 h-3 rounded-full bg-[#1B2A4A] inline-block"></span> Lacivert/Mavi
+                    </button>
+                    <button onclick="filterByColor('Zümrüt')" data-color-filter="Zümrüt" class="color-filter-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-brand-cream border border-stone-200 hover:border-brand-gold transition-all">
+                        <span class="w-3 h-3 rounded-full bg-[#1E5631] inline-block"></span> Zümrüt/Haki
+                    </button>
+                    <button onclick="filterByColor('Altın')" data-color-filter="Altın" class="color-filter-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-brand-cream border border-stone-200 hover:border-brand-gold transition-all">
+                        <span class="w-3 h-3 rounded-full bg-[#C5A059] inline-block"></span> Altın
+                    </button>
+                </div>
+
+                <button onclick="resetAllFilters()" class="text-xs font-semibold text-brand-terracotta hover:underline">
+                    Filtreleri Sıfırla
+                </button>
+            </div>
+        </div>
+
+        <!-- Ürün Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+            <!-- Ürünler JavaScript ile dinamik olarak buraya yüklenecek -->
+        </div>
+
+        <!-- Boş Arama Sonucu Durumu -->
+        <div id="empty-state" class="hidden text-center py-20 bg-white rounded-3xl border border-stone-200/70">
+            <div class="w-16 h-16 rounded-full bg-brand-sand text-brand-gold mx-auto flex items-center justify-center mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-brand-charcoal">Seçtiğiniz filtrelere uygun ürün bulunamadı</h3>
+            <p class="text-brand-muted text-sm mt-2 max-w-md mx-auto">Beden, renk veya fiyat filtrelerini değiştirerek CevahirStyle koleksiyonundaki diğer parçaları inceleyebilirsiniz.</p>
+            <button onclick="resetAllFilters()" class="mt-6 px-6 py-2.5 rounded-full bg-brand-charcoal text-white text-sm font-medium hover:bg-brand-gold transition-colors">
+                Tüm Filtreleri Temizle
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="bg-brand-charcoal text-brand-cream/90 pt-16 pb-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-stone-700/80">
+                
+                <!-- Marka Açıklaması -->
+                <div class="space-y-4">
+                    <span class="font-serif text-2xl font-semibold text-white">
+                        Cevahir<span class="text-brand-gold italic font-normal">Style</span>
+                    </span>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        Üst giyimden dış giyime, alt giyimden ayakkabı ve çantaya kadar modern kadının gardırobundaki tüm zamansız parçalar tek çatı altında.
+                    </p>
+                    <p class="text-xs text-stone-400">
+                        Mağaza & Atölye: Nişantaşı, Abdi İpekçi Cad. No:42 İstanbul<br>
+                        Destek: destek@cevahirstyle.com
+                    </p>
+                </div>
+
+                <!-- Hızlı Kategoriler -->
+                <div>
+                    <h4 class="font-semibold text-white text-sm uppercase tracking-wider mb-4">Koleksiyon Sayfaları</h4>
+                    <ul class="space-y-2 text-sm text-stone-400">
+                        <li><button onclick="navigateTo('Üst Giyim')" class="hover:text-brand-gold transition-colors">Üst Giyim (Bluz, Gömlek, Triko)</button></li>
+                        <li><button onclick="navigateTo('Dış Giyim')" class="hover:text-brand-gold transition-colors">Dış Giyim (Trençkot, Kaban, Blazer)</button></li>
+                        <li><button onclick="navigateTo('Alt Giyim')" class="hover:text-brand-gold transition-colors">Alt Giyim (Pantolon, Jean, Etek)</button></li>
+                        <li><button onclick="navigateTo('Elbise & Tulum')" class="hover:text-brand-gold transition-colors">Elbise & Tulum Seçkisi</button></li>
+                        <li><button onclick="navigateTo('Ayakkabı & Çanta')" class="hover:text-brand-gold transition-colors">Ayakkabı & Deri Çanta</button></li>
+                        <li><button onclick="navigateTo('Aksesuar & Takı')" class="hover:text-brand-gold transition-colors">Aksesuar, Takı & Eşarp</button></li>
+                    </ul>
+                </div>
+
+                <!-- Müşteri Hizmetleri -->
+                <div>
+                    <h4 class="font-semibold text-white text-sm uppercase tracking-wider mb-4">Müşteri İlişkileri</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-400">
+                        <li><button onclick="showToast('2.000 ₺ üzeri tüm siparişlerde kargo ücretsizdir!')" class="hover:text-brand-gold transition-colors">Kargo ve Teslimat Bilgileri</button></li>
+                        <li><button onclick="showToast('Teslimattan itibaren 14 gün içinde ücretsiz iade yapabilirsiniz.')" class="hover:text-brand-gold transition-colors">Kolay İade ve Değişim</button></li>
+                        <li><button onclick="showToast('Giyimde XS-XL, ayakkabıda 36-40 tam kalıp ölçülerimiz mevcuttur.')" class="hover:text-brand-gold transition-colors">Beden & Numara Rehberi</button></li>
+                        <li><button onclick="showToast('CevahirStyle modern moda anlayışıyla hizmet vermektedir.')" class="hover:text-brand-gold transition-colors">Hakkımızda</button></li>
+                    </ul>
+                </div>
+
+                <!-- E-Bülten Aboneliği -->
+                <div>
+                    <h4 class="font-semibold text-white text-sm uppercase tracking-wider mb-4">Bültene Katılın</h4>
+                    <p class="text-sm text-stone-400 mb-4">Yeni koleksiyonlardan ve özel indirimlerden ilk siz haberdar olun.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+                        <input 
+                            type="email" 
+                            required 
+                            placeholder="E-posta adresiniz" 
+                            class="w-full bg-stone-800 border border-stone-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-brand-gold"
+                        >
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-goldDark text-white text-sm font-medium shrink-0 transition-colors">
+                            Katıl
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+                <p>© 2026 CevahirStyle Moda ve Tekstil A.Ş. Tüm hakları saklıdır.</p>
+                <div class="flex items-center gap-4">
+                    <span>256-Bit SSL Güvenli Ödeme</span>
+                    <span>•</span>
+                    <span>Visa / Mastercard / Troy</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- HIZLI İNCELEME (QUICK VIEW) MODALI         -->
+    <!-- ========================================== -->
+    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-brand-charcoal hover:text-white text-brand-charcoal flex items-center justify-center shadow-md transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            
+            <div id="quick-view-content" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- İçerik JS ile doldurulacak -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- YANDAN AÇILIR FAVORİLERİM ÇEKMECESİ        -->
+    <!-- ========================================== -->
+    <div id="wishlist-overlay" onclick="toggleWishlistDrawer(false)" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs transition-opacity"></div>
+    
+    <aside id="wishlist-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <div class="p-6 border-b border-stone-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <h3 class="font-serif text-2xl font-semibold text-brand-charcoal">Favorilerim</h3>
+                <span id="wishlist-drawer-count" class="text-xs font-semibold bg-brand-sand text-brand-charcoal px-2.5 py-1 rounded-full">0 Ürün</span>
+            </div>
+            <button onclick="toggleWishlistDrawer(false)" class="w-9 h-9 rounded-full hover:bg-stone-100 flex items-center justify-center text-brand-muted hover:text-brand-charcoal transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Favori ürünler buraya eklenecek -->
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- YANDAN AÇILIR SEPET ÇEKMECESİ (CART DRAWER)-->
+    <!-- ========================================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <!-- Sepet Başlığı -->
+        <div class="p-6 border-b border-stone-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <h3 class="font-serif text-2xl font-semibold text-brand-charcoal">Alışveriş Sepetim</h3>
+                <span id="drawer-item-count" class="text-xs font-semibold bg-brand-sand text-brand-charcoal px-2.5 py-1 rounded-full">0 Ürün</span>
+            </div>
+            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full hover:bg-stone-100 flex items-center justify-center text-brand-muted hover:text-brand-charcoal transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Ücretsiz Kargo İlerleme Çubuğu -->
+        <div class="bg-brand-sand/70 px-6 py-3.5 border-b border-stone-200/70">
+            <p id="shipping-text" class="text-xs font-medium text-brand-charcoal mb-2">
+                Ücretsiz kargo için <span class="font-bold text-brand-gold">2.000 ₺</span> daha ürün ekleyin!
+            </p>
+            <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                <div id="shipping-bar" class="h-full bg-brand-gold transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Sepet Ürün Listesi -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-5">
+            <!-- Ürünler buraya eklenecek -->
+        </div>
+
+        <!-- Sepet Alt Özet, Kupon Kodu ve Ödeme Butonu -->
+        <div id="cart-footer" class="p-6 border-t border-stone-200 bg-brand-cream/50 space-y-4 hidden">
+            
+            <!-- İndirim Kuponu Alanı -->
+            <div class="flex gap-2">
+                <input 
+                    type="text" 
+                    id="coupon-input" 
+                    placeholder="İndirim kodu (Örn: CEVAHIR10)" 
+                    class="flex-1 bg-white border border-stone-300 rounded-xl px-3.5 py-2 text-xs uppercase focus:outline-none focus:border-brand-gold"
+                >
+                <button onclick="applyCoupon()" class="px-4 py-2 rounded-xl bg-brand-sand hover:bg-brand-charcoal text-brand-charcoal hover:text-white text-xs font-semibold transition-colors">
+                    Uygula
+                </button>
+            </div>
+            <p id="coupon-feedback" class="text-xs text-emerald-700 font-medium hidden"></p>
+
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between text-brand-muted">
+                    <span>Ara Toplam</span>
+                    <span id="cart-subtotal">0 ₺</span>
+                </div>
+                <div id="discount-row" class="hidden flex justify-between text-emerald-700 font-medium">
+                    <span>Kupon İndirimi (%10)</span>
+                    <span id="cart-discount">-0 ₺</span>
+                </div>
+                <div class="flex justify-between text-brand-muted">
+                    <span>Kargo Ücreti</span>
+                    <span id="cart-shipping">79 ₺</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-brand-charcoal pt-2 border-t border-stone-200">
+                    <span>Genel Toplam</span>
+                    <span id="cart-total" class="text-lg text-brand-gold">0 ₺</span>
+                </div>
+            </div>
+
+            <button onclick="openCheckout()" class="w-full py-4 rounded-full bg-brand-charcoal hover:bg-brand-gold text-white font-semibold text-sm tracking-wide transition-all shadow-md flex items-center justify-center gap-2">
+                <span>Güvenli Ödemeye Geç</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- ÖDEME ADIMI (CHECKOUT) MODALI              -->
+    <!-- ========================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl my-8 relative">
+            
+            <!-- Kapat Butonu -->
+            <button onclick="closeCheckout()" class="absolute top-5 right-5 z-10 w-9 h-9 rounded-full bg-stone-100 hover:bg-brand-charcoal hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- Ödeme Formu Görünümü -->
+            <div id="checkout-form-view" class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Sol: Teslimat ve Kart Formu -->
+                <form onsubmit="processOrder(event)" class="lg:col-span-7 p-6 sm:p-8 space-y-6">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-gold">CevahirStyle Güvenli Ödeme</span>
+                        <h3 class="font-serif text-2xl font-semibold text-brand-charcoal mt-1">Teslimat ve Ödeme Bilgileri</h3>
+                    </div>
+
+                    <!-- Teslimat Bilgileri -->
+                    <div class="space-y-4">
+                        <h4 class="text-sm font-bold text-brand-charcoal border-b border-stone-200 pb-2">1. Teslimat Adresi</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-medium text-brand-muted mb-1">Ad Soyad *</label>
+                                <input type="text" required placeholder="Örn: Zeynep Yılmaz" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-gold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-brand-muted mb-1">Telefon Numarası *</label>
+                                <input type="tel" required placeholder="05XX XXX XX XX" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-gold">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-medium text-brand-muted mb-1">E-posta Adresi *</label>
+                                <input type="email" required placeholder="ornek@email.com" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-gold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-brand-muted mb-1">Şehir *</label>
+                                <select required class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-gold bg-white">
+                                    <option value="İstanbul">İstanbul</option>
+                                    <option value="Ankara">Ankara</option>
+                                    <option value="İzmir">İzmir</option>
+                                    <option value="Bursa">Bursa</option>
+                                    <option value="Antalya">Antalya</option>
+                                    <option value="Diğer">Diğer Şehirler</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-brand-muted mb-1">Açık Adres *</label>
+                            <textarea rows="2" required placeholder="Mahalle, sokak, bina no ve daire bilgisi..." class="w-full border border-stone-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-brand-gold"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Kart Bilgileri -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-stone-200 pb-2">
+                            <h4 class="text-sm font-bold text-brand-charcoal">2. Kart Bilgileri (Demo)</h4>
+                            <span class="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md font-medium">256-Bit SSL</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-brand-muted mb-1">Kart Üzerindeki İsim *</label>
+                            <input type="text" required placeholder="ZEYNEP YILMAZ" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm uppercase focus:outline-none focus:border-brand-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-brand-muted mb-1">Kart Numarası *</label>
+                            <input type="text" required maxlength="19" placeholder="4543 •••• •••• 1234" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-gold">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-medium text-brand-muted mb-1">Son Kullanma Tarihi *</label>
+                                <input type="text" required maxlength="5" placeholder="AA/YY" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-gold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-brand-muted mb-1">CVV Güvenlik Kodu *</label>
+                                <input type="text" required maxlength="3" placeholder="123" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-gold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-full bg-brand-charcoal hover:bg-brand-gold text-white font-semibold text-sm tracking-wide transition-all shadow-lg">
+                        Siparişi Tamamla
+                    </button>
+                </form>
+
+                <!-- Sağ: Sipariş Özeti -->
+                <div class="lg:col-span-5 bg-brand-cream p-6 sm:p-8 border-t lg:border-t-0 lg:border-l border-stone-200 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-serif text-xl font-semibold text-brand-charcoal mb-4">Sipariş Özeti</h4>
+                        <div id="checkout-items-recap" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                            <!-- Sepet özet kalemleri -->
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-stone-300/80 space-y-2.5 text-sm">
+                        <div class="flex justify-between text-brand-muted">
+                            <span>Ara Toplam</span>
+                            <span id="checkout-subtotal">0 ₺</span>
+                        </div>
+                        <div id="checkout-discount-row" class="hidden flex justify-between text-emerald-700 font-medium">
+                            <span>Kupon İndirimi</span>
+                            <span id="checkout-discount">-0 ₺</span>
+                        </div>
+                        <div class="flex justify-between text-brand-muted">
+                            <span>Kargo</span>
+                            <span id="checkout-shipping">0 ₺</span>
+                        </div>
+                        <div class="flex justify-between text-lg font-bold text-brand-charcoal pt-3 border-t border-stone-300">
+                            <span>Ödenecek Tutar</span>
+                            <span id="checkout-total" class="text-brand-gold">0 ₺</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sipariş Başarılı Onay Ekranı -->
+            <div id="order-success-view" class="hidden p-10 sm:p-16 text-center max-w-xl mx-auto space-y-5">
+                <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-brand-sand text-brand-gold text-xs font-bold tracking-wider uppercase">
+                    Sipariş Numarası: <span id="order-number">#CVS-94821</span>
+                </span>
+                <h3 class="font-serif text-3xl font-semibold text-brand-charcoal">Siparişiniz Başarıyla Alındı!</h3>
+                <p class="text-brand-muted text-sm leading-relaxed">
+                    Teşekkür ederiz! <strong class="text-brand-charcoal">CevahirStyle</strong> siparişiniz özenle hazırlanmaya başlandı. Kargo takip bilgileriniz e-posta adresinize gönderilecektir.
+                </p>
+                <div class="pt-4">
+                    <button onclick="finishAndReset()" class="px-8 py-3.5 rounded-full bg-brand-charcoal hover:bg-brand-gold text-white text-sm font-medium transition-colors">
+                        Alışverişe Devam Et
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bildirim Toast Mesajı -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brand-charcoal text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-stone-700">
+            <span class="w-6 h-6 rounded-full bg-brand-gold text-white flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </span>
+            <p id="toast-message" class="text-sm font-medium">Ürün sepetinize eklendi!</p>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- UYGULAMA MANTIĞI (JAVASCRIPT)              -->
+    <!-- ========================================== -->
+    <script>
+        // Kategori Sayfa Üst Bilgileri ve Alt Kategori Tanımları
+        const categoryMeta = {
+            'Ana Sayfa': {
+                subcategories: ['Tümü', 'Gömlek & Bluz', 'Triko & Kazak', 'Pantolon', 'Etek', 'Kaban & Trençkot', 'Elbise & Tulum', 'Çanta', 'Ayakkabı', 'Takı & Eşarp']
+            },
+            'Üst Giyim': {
+                tag: 'İpek, Keten, Merinos & Bodysuit Seçkisi',
+                title: 'Üst Giyim Koleksiyonu',
+                desc: 'Nefes alan organik keten gömlekler, akışkan saten bluzlar, ince trikolar ve kusursuz kalıplı bodysuit modelleriyle günün her anında zahmetsiz şıklık.',
+                bannerImage: 'https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=1400&q=80',
+                subcategories: ['Tümü', 'Gömlek & Bluz', 'Triko & Kazak', 'Bodysuit & Crop']
+            },
+            'Dış Giyim': {
+                tag: 'Kaban, Trençkot, Blazer & Deri Ceket',
+                title: 'Dış Giyim Koleksiyonu',
+                desc: 'Mevsim geçişlerinden soğuk kış günlerine kadar silüetinizi tamamlayan kaşmir karışımlı kabanlar, kruvaze blazer ceketler, deri ceketler ve kapitone yelekler.',
+                bannerImage: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1400&q=80',
+                subcategories: ['Tümü', 'Kaban & Trençkot', 'Blazer & Ceket', 'Yelek & Hırka']
+            },
+            'Alt Giyim': {
+                tag: 'Palazzo Pantolon, Yüksek Bel Jean & Etek',
+                title: 'Alt Giyim Koleksiyonu',
+                desc: 'Bacak boyunu uzun gösteren dökümlü palazzo pantolonlar, %100 pamuklu yüksek bel jeanler, saten midi etekler ve modern şort etek tasarımları.',
+                bannerImage: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1400&q=80',
+                subcategories: ['Tümü', 'Pantolon', 'Jean', 'Etek']
+            },
+            'Elbise & Tulum': {
+                tag: 'Gündüzden Geceye Tek Parça Zarafet',
+                title: 'Elbise & Tulum Koleksiyonu',
+                desc: 'Özel davetlerde göz kamaştıran midi kesimler, modern akşam tulumları, kadife gece elbiseleri ve bohem keten tasarımlar.',
+                bannerImage: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1400&q=80',
+                subcategories: ['Tümü', 'Midi & Günlük Elbise', 'Gece & Abiye', 'Tulum']
+            },
+            'Ayakkabı & Çanta': {
+                tag: 'İtalyan Derisi Çantalar & El İşçiliği Ayakkabılar',
+                title: 'Ayakkabı & Çanta Koleksiyonu',
+                desc: 'Kombininizin imzasını atan hakiki deri omuz çantaları, akşam portföyleri, zarif stilettolar, konforlu deri loafer ve bilekte bot modelleri.',
+                bannerImage: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1400&q=80',
+                subcategories: ['Tümü', 'Çanta', 'Topuklu Ayakkabı', 'Günlük & Bot']
+            },
+            'Aksesuar & Takı': {
+                tag: '24K Altın Kaplama Takı, İpek Eşarp & Gözlük',
+                title: 'Aksesuar & Takı Koleksiyonu',
+                desc: 'Stilinize sofistike bir ışıltı katan altın kaplama heykelsi takılar, saf Bursa ipeği eşarplar, UV400 güneş gözlükleri ve deri kemerler.',
+                bannerImage: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1400&q=80',
+                subcategories: ['Tümü', 'Takı & Saat', 'Eşarp & Şal', 'Kemer & Gözlük']
+            }
+        };
+
+        // 1. 45 Parçalık Tam Gardırop Ürün Kataloğu (6 Kategori)
+        const products = [
+            // ==========================================
+            // 1. ÜST GİYİM (8 Ürün)
+            // ==========================================
+            {
+                id: 2,
+                name: "İpek Dokulu Ekru Saten Gömlek",
+                category: "Üst Giyim",
+                subcategory: "Gömlek & Bluz",
+                color: "Beyaz",
+                price: 1150,
+                oldPrice: null,
+                badge: "Yeni Sezon",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                fabric: "%100 İpek Dokulu Saten Viskon • 30°C hassas yıkama.",
+                image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80",
+                description: "Akışkan saten dokusu ve inci detaylı manşetleriyle ofis şıklığından akşam davetlerine uzanan çok yönlü kullanım sunar."
+            },
+            {
+                id: 7,
+                name: "Merinos Yünü Fitilli Triko Kazak",
+                category: "Üst Giyim",
+                subcategory: "Triko & Kazak",
+                color: "Bej",
+                price: 980,
+                oldPrice: null,
+                badge: null,
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%85 Merinos Yünü, %15 Kaşmir • Tüylenme yapmaz.",
+                image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",
+                description: "Yumuşacık merinos yünü dokusuyla soğuk havalarda sıcak tutarken, balıkçı yaka formuyla kaban ve ceketlerinizin içine kusursuz uyum sağlar."
+            },
+            {
+                id: 12,
+                name: "Siyah Drapeli Asimetrik Bluz",
+                category: "Üst Giyim",
+                subcategory: "Gömlek & Bluz",
+                color: "Siyah",
+                price: 890,
+                oldPrice: 1090,
+                badge: "İndirim",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%95 Modal, %5 Elastan • Nefes alan esnek doku.",
+                image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80",
+                description: "Omuz hattındaki zarif drape detayıyla akşam yemekleri ve özel buluşmalar için kurtarıcı olan asimetrik kesim siyah bluz."
+            },
+            {
+                id: 13,
+                name: "Bordo İpek Karışımlı Fularlı Bluz",
+                category: "Üst Giyim",
+                subcategory: "Gömlek & Bluz",
+                color: "Bordo",
+                price: 1240,
+                oldPrice: null,
+                badge: "Çok Satan",
+                sizes: ["S", "M", "L", "XL"],
+                fabric: "%75 Viskon, %25 İpek • Çıkarılabilir boyun fuları.",
+                image: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=700&q=80",
+                description: "Boyun kısmındaki bağlamalı fular detayıyla klasik takım elbiselerin ve yüksek bel eteklerin havasını tek dokunuşla değiştiren şık tasarım."
+            },
+            {
+                id: 14,
+                name: "Organik Keten Oversize Beyaz Gömlek",
+                category: "Üst Giyim",
+                subcategory: "Gömlek & Bluz",
+                color: "Beyaz",
+                price: 1050,
+                oldPrice: null,
+                badge: null,
+                sizes: ["XS", "S", "M", "L", "XL"],
+                fabric: "%100 Sertifikalı Organik Keten • Doğal sedef düğmeler.",
+                image: "https://images.unsplash.com/photo-1604695573706-53170668f6a6?auto=format&fit=crop&w=700&q=80",
+                description: "Gardırobunuzun temel taşı olacak rahat kalıp keten gömlek. Dört mevsim katmanlı kombinler için idealdir."
+            },
+            {
+                id: 26,
+                name: "Kare Yaka Toparlayıcı Siyah Bodysuit",
+                category: "Üst Giyim",
+                subcategory: "Bodysuit & Crop",
+                color: "Siyah",
+                price: 690,
+                oldPrice: 820,
+                badge: "Temel Parça",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%88 Poliamid, %12 Elastan • Çift katlı iç göstermeyen doku.",
+                image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=80",
+                description: "Yüksek bel pantolon ve eteklerin içinde potluk yapmayan, zarif kare yaka kesimiyle dekolte hattını vurgulayan modern bodysuit."
+            },
+            {
+                id: 27,
+                name: "Zümrüt Yeşili Kaşmir Karışımlı V Yaka Triko",
+                category: "Üst Giyim",
+                subcategory: "Triko & Kazak",
+                color: "Zümrüt",
+                price: 1190,
+                oldPrice: null,
+                badge: "Yeni Sezon",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%80 Yün, %20 Kaşmir • Hafif ve sıcak tutan ince örgü.",
+                image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80",
+                description: "Zengin zümrüt tonu ve rahat dökümlü kesimiyle hem jean hem kumaş pantolonlarla zahmetsiz uyum sağlayan lüks triko."
+            },
+            {
+                id: 28,
+                name: "Ekru Korsaj Detaylı Kısa Crop Bluz",
+                category: "Üst Giyim",
+                subcategory: "Bodysuit & Crop",
+                color: "Beyaz",
+                price: 780,
+                oldPrice: null,
+                badge: null,
+                sizes: ["XS", "S", "M"],
+                fabric: "%97 Pamuk Poplin, %3 Elastan • Gizli sırt fermuarı.",
+                image: "https://images.unsplash.com/photo-1554568218-0f1715e72254?auto=format&fit=crop&w=700&q=80",
+                description: "Palazzo pantolonlar ve yüksek bel midi eteklerle mükemmel oran yakalayan, zarif dikiş detaylı poplin crop bluz."
+            },
+
+            // ==========================================
+            // 2. DIŞ GİYİM (8 Ürün)
+            // ==========================================
+            {
+                id: 1,
+                name: "Milano Kaşmir Karışımlı Trençkot",
+                category: "Dış Giyim",
+                subcategory: "Kaban & Trençkot",
+                color: "Bej",
+                price: 2490,
+                oldPrice: 2950,
+                badge: "İndirim",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%70 Yün, %20 Kaşmir, %10 Poliamid • Kuru temizleme önerilir.",
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80",
+                description: "Mevsim geçişlerinin vazgeçilmezi olan bu trençkot, yumuşak kaşmir dokusu ve kuşaklı modern kesimiyle hem günlük hem de klasik kombinlerinize zarafet katar."
+            },
+            {
+                id: 5,
+                name: "Parisien Kruvaze Blazer Ceket",
+                category: "Dış Giyim",
+                subcategory: "Blazer & Ceket",
+                color: "Siyah",
+                price: 2150,
+                oldPrice: null,
+                badge: "Yeni Sezon",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                fabric: "%65 Viskon, %30 Keten, %5 Elastan • Tam astarlı yapı.",
+                image: "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=700&q=80",
+                description: "Keskin omuz hattı ve gold düğme detaylarıyla güçlü bir silüet çizen kruvaze blazer ceket. İç astarı sayesinde dört mevsim kullanıma uygundur."
+            },
+            {
+                id: 9,
+                name: "Viyana Kuşaklı Uzun Kaşe Kaban",
+                category: "Dış Giyim",
+                subcategory: "Kaban & Trençkot",
+                color: "Bej",
+                price: 3290,
+                oldPrice: 3750,
+                badge: "Editör Seçimi",
+                sizes: ["S", "M", "L", "XL"],
+                fabric: "%80 Saf Yün, %20 Viskon • El dikişi yaka detayı.",
+                image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=80",
+                description: "Soğuk kış günlerinde üstün sıcaklık ve lüks bir duruş sunan uzun kaşe kaban. Geniş şal yakası ve kemer detayıyla her vücut tipine uyum sağlar."
+            },
+            {
+                id: 10,
+                name: "Bordo Süet Dokulu Kısa Ceket",
+                category: "Dış Giyim",
+                subcategory: "Blazer & Ceket",
+                color: "Bordo",
+                price: 1980,
+                oldPrice: null,
+                badge: "Yeni Sezon",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%100 Vegan Mikro Süet • Yumuşak saten iç astar.",
+                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",
+                description: "Zengin bordo tonu ve kadifemsi süet yüzeyiyle sonbahar kombinlerinize sofistike bir renk dokunuşu ekleyen modern kesim ceket."
+            },
+            {
+                id: 11,
+                name: "Ekru Kapitone Hafif Şişme Mont",
+                category: "Dış Giyim",
+                subcategory: "Kaban & Trençkot",
+                color: "Beyaz",
+                price: 1850,
+                oldPrice: 2100,
+                badge: "Fırsat",
+                sizes: ["S", "M", "L", "XL"],
+                fabric: "Su itici mat dış yüzey • Elyaf dolgulu hafif tasarım.",
+                image: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=700&q=80",
+                description: "Hafifliğine rağmen yüksek ısı yalıtımı sağlayan ekru kapitone mont, bel büzgü detayı sayesinde spor şıklığı feminen bir formla buluşturur."
+            },
+            {
+                id: 29,
+                name: "Hakiki Deri Minimalist Biker Ceket",
+                category: "Dış Giyim",
+                subcategory: "Blazer & Ceket",
+                color: "Siyah",
+                price: 3490,
+                oldPrice: 3990,
+                badge: "Sınırlı Stok",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%100 Yumuşak Kuzu Derisi • Mat gümüş metal fermuarlar.",
+                image: "https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=700&q=80",
+                description: "Yıllar geçtikçe güzelleşen %100 kuzu derisinden üretilen, abartısız fermuar detaylarıyla hem elbiselerle hem jeanlerle kombinlenen ikonik parça."
+            },
+            {
+                id: 30,
+                name: "Kahve Kapitone Kemerli Şişme Yelek",
+                category: "Dış Giyim",
+                subcategory: "Yelek & Hırka",
+                color: "Kahve",
+                price: 1350,
+                oldPrice: null,
+                badge: null,
+                sizes: ["S", "M", "L", "XL"],
+                fabric: "Rüzgar geçirmez mat kumaş • Çıkarılabilir bel kemeri.",
+                image: "https://images.unsplash.com/photo-1578932750294-f5075e85f44a?auto=format&fit=crop&w=700&q=80",
+                description: "Triko kazak ve gömleklerin üzerine katmanlı şıklık kazandıran, beli kemerli sıcak kahve kapitone yelek."
+            },
+            {
+                id: 31,
+                name: "Altın Düğmeli Lacivert Örgü Hırka Ceket",
+                category: "Dış Giyim",
+                subcategory: "Yelek & Hırka",
+                color: "Lacivert",
+                price: 1590,
+                oldPrice: 1850,
+                badge: "Çok Satan",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%60 Pamuk, %40 Yün • Kabartmalı altın düğme detayları.",
+                image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=700&q=80",
+                description: "Parisien stilinin vazgeçilmezi olan ceket formundaki kalın örgü hırka. Kontrast şeritleri ve altın düğmeleriyle ofis ve hafta sonu için ideal."
+            },
+
+            // ==========================================
+            // 3. ALT GİYİM (8 Ürün - YENİ KATEGORİ)
+            // ==========================================
+            {
+                id: 21,
+                name: "Roma Yüksek Bel Pilili Palazzo Pantolon",
+                category: "Alt Giyim",
+                subcategory: "Pantolon",
+                color: "Bej",
+                price: 1390,
+                oldPrice: 1650,
+                badge: "Çok Satan",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                fabric: "%78 Viskon, %22 Keten • Dökümlü geniş paça kesim.",
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80",
+                description: "Yüksek bel formu ve ön pilileriyle bacak boyunu olduğundan uzun gösteren, akışkan dokulu ikonik palazzo pantolon."
+            },
+            {
+                id: 22,
+                name: "Vintage Mavi Yüksek Bel Straight Jean",
+                category: "Alt Giyim",
+                subcategory: "Jean",
+                color: "Lacivert",
+                price: 1290,
+                oldPrice: null,
+                badge: "Yeni Sezon",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                fabric: "%100 Organik Pamuk Denim (13 oz) • Esneme yapmayan tok kalıp.",
+                image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80",
+                description: "Zamansız düz paça kesimi ve otantik yıkama tonuyla dolabınızın en sık giyilen parçası olacak %100 pamuklu jean."
+            },
+            {
+                id: 23,
+                name: "Siyah Şampanya Parlaklı Saten Midi Etek",
+                category: "Alt Giyim",
+                subcategory: "Etek",
+                color: "Siyah",
+                price: 1180,
+                oldPrice: 1400,
+                badge: "İndirim",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%100 Ağır Gramajlı Mat Saten • Gizli lastikli konforlu bel.",
+                image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=80",
+                description: "Verev kesimi sayesinde vücut hatlarına zarifçe oturan, kazaklarla gündüz, topuklularla gece şıklığı sunan saten midi etek."
+            },
+            {
+                id: 24,
+                name: "Siyah Klasik Ütü İzli Havuç Kumaş Pantolon",
+                category: "Alt Giyim",
+                subcategory: "Pantolon",
+                color: "Siyah",
+                price: 1320,
+                oldPrice: null,
+                badge: "Ofis Favorisi",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                fabric: "%68 Polyester, %28 Viskon, %4 Elastan • Kırışmaya dayanıklı.",
+                image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80",
+                description: "Kusursuz ütü izi ve bilek üstü boyuyla loafer ve stilettolarla muhteşem bir uyum yakalayan modern kesim kumaş pantolon."
+            },
+            {
+                id: 25,
+                name: "Kahve Vegan Deri Yırtmaçlı Kalem Etek",
+                category: "Alt Giyim",
+                subcategory: "Etek",
+                color: "Kahve",
+                price: 1250,
+                oldPrice: 1490,
+                badge: "Fırsat",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "Yumuşak dokulu %100 Vegan Deri • Nefes alan iç astar.",
+                image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80",
+                description: "Ön yırtmaç detayıyla hareket özgürlüğü sağlayan, sıcak kahve tonundaki yumuşak dokulu kalem etek."
+            },
+            {
+                id: 32,
+                name: "Ekru Ham Keten Geniş Paça Yazlık Pantolon",
+                category: "Alt Giyim",
+                subcategory: "Pantolon",
+                color: "Beyaz",
+                price: 1280,
+                oldPrice: null,
+                badge: null,
+                sizes: ["S", "M", "L", "XL"],
+                fabric: "%100 Doğal Keten • İç göstermeyen pamuklu şort astar.",
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
+                description: "Sıcak havalarda maksimum ferahlık sunan, bağcıklı yüksek bel detaylı doğal ekru keten pantolon."
+            },
+            {
+                id: 33,
+                name: "Siyah İspanyol Paça Flare Jean",
+                category: "Alt Giyim",
+                subcategory: "Jean",
+                color: "Siyah",
+                price: 1340,
+                oldPrice: null,
+                badge: "Yeni Sezon",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%98 Pamuk, %2 Elastan • Toparlayıcı yüksek bel.",
+                image: "https://images.unsplash.com/photo-1582418702059-97ebafb35d09?auto=format&fit=crop&w=700&q=80",
+                description: "Dizden itibaren zarifçe genişleyen kesimiyle silüeti incelten, solmaya dayanıklı derin siyah flare jean."
+            },
+            {
+                id: 34,
+                name: "Bej Pileli Mini Şort Etek (Skort)",
+                category: "Alt Giyim",
+                subcategory: "Etek",
+                color: "Bej",
+                price: 990,
+                oldPrice: 1180,
+                badge: "İndirim",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%70 Viskon, %30 Keten • İç kısmı gizli şort tasarımlı.",
+                image: "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=80",
+                description: "Etek şıklığını şort rahatlığıyla birleştiren, çizme ve loaferlarla harika görünen pileli mini şort etek."
+            },
+
+            // ==========================================
+            // 4. ELBİSE & TULUM (7 Ürün)
+            // ==========================================
+            {
+                id: 3,
+                name: "Venedik Piliseli Bordo Midi Elbise",
+                category: "Elbise & Tulum",
+                subcategory: "Midi & Günlük Elbise",
+                color: "Bordo",
+                price: 1890,
+                oldPrice: 2200,
+                badge: "Çok Satan",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%100 Şifon Krep • İç astarlı, gizli fermuarlı.",
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",
+                description: "Zarif bel vurgusu ve hareketli pilise etek kesimiyle özel günlerinizde tüm bakışları üzerinize çekecek zamansız bir CevahirStyle tasarımı."
+            },
+            {
+                id: 6,
+                name: "Bohem Keten Uzun Yazlık Elbise",
+                category: "Elbise & Tulum",
+                subcategory: "Midi & Günlük Elbise",
+                color: "Beyaz",
+                price: 1490,
+                oldPrice: 1750,
+                badge: "İndirim",
+                sizes: ["XS", "S", "M", "L", "XL"],
+                fabric: "%100 Organik Keten • Ayarlanabilir omuz askıları.",
+                image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=80",
+                description: "%100 organik keten liflerinden dokunan bu elbise, sırt dekoltesi ve doğal tonlarıyla sıcak günlerde ferahlık ve şıklığı bir arada sunar."
+            },
+            {
+                id: 15,
+                name: "Siyah Kadife Yırtmaçlı Gece Elbisesi",
+                category: "Elbise & Tulum",
+                subcategory: "Gece & Abiye",
+                color: "Siyah",
+                price: 2390,
+                oldPrice: null,
+                badge: "Yeni Sezon",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%90 İpek Kadife, %10 Elastan • Vücudu saran akışkan form.",
+                image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80",
+                description: "Asil siyah kadife dokusu ve zarif yan yırtmaç detayıyla davetlerin en göz alıcı parçası olmaya aday midi gece elbisesi."
+            },
+            {
+                id: 16,
+                name: "Şampanya Saten İnce Askılı Slip Elbise",
+                category: "Elbise & Tulum",
+                subcategory: "Gece & Abiye",
+                color: "Bej",
+                price: 1690,
+                oldPrice: 1950,
+                badge: "Fırsat",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%100 Ağır Gramajlı Mat Saten • Verev kesim.",
+                image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=700&q=80",
+                description: "Blazer ceketlerle ofis şıklığına, ince topuklu ayakkabılarla akşam davetlerine kolayca uyarlanabilen verev kesim saten slip elbise."
+            },
+            {
+                id: 17,
+                name: "Anvelop Kesim Triko Midi Elbise",
+                category: "Elbise & Tulum",
+                subcategory: "Midi & Günlük Elbise",
+                color: "Bej",
+                price: 1580,
+                oldPrice: null,
+                badge: null,
+                sizes: ["S", "M", "L", "XL"],
+                fabric: "%70 Viskon, %30 Poliamid • Yumuşak örgü doku.",
+                image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80",
+                description: "Kuşaklı anvelop yaka kesimiyle hem konforlu hem de son derece zarif bir görünüm sunan günlük triko elbise."
+            },
+            {
+                id: 35,
+                name: "Siyah Kruvaze Yaka Geniş Paça Akşam Tulumu",
+                category: "Elbise & Tulum",
+                subcategory: "Tulum",
+                color: "Siyah",
+                price: 2290,
+                oldPrice: 2650,
+                badge: "Editör Seçimi",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%92 Krep Dokuma, %8 Elastan • Beli kemerli tek parça şıklık.",
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80",
+                description: "Elbiseye güçlü ve modern bir alternatif arayanlar için tasarlanan, dökümlü palazzo paçalı ve kemerli siyah akşam tulumu."
+            },
+            {
+                id: 36,
+                name: "Zümrüt Yeşili Pilise Detaylı Şifon Abiye Elbise",
+                category: "Elbise & Tulum",
+                subcategory: "Gece & Abiye",
+                color: "Zümrüt",
+                price: 2790,
+                oldPrice: null,
+                badge: "Özel Koleksiyon",
+                sizes: ["XS", "S", "M", "L"],
+                fabric: "%100 İpek Şifon • Boydan boya saten astar.",
+                image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80",
+                description: "Düğün, nişan ve gala geceleri için tasarlanan, uçuşan etek formu ve derin zümrüt rengiyle büyüleyen uzun abiye elbise."
+            },
+
+            // ==========================================
+            // 5. AYAKKABI & ÇANTA (7 Ürün - YENİ KATEGORİ)
+            // ==========================================
+            {
+                id: 4,
+                name: "El Yapımı Hakiki Deri Taba Omuz Çantası",
+                category: "Ayakkabı & Çanta",
+                subcategory: "Çanta",
+                color: "Kahve",
+                price: 1850,
+                oldPrice: null,
+                badge: "Sınırlı Stok",
+                sizes: ["Standart"],
+                fabric: "%100 İtalyan Dana Derisi • Süet iç bölme.",
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",
+                description: "Altın rengi metal toka detayları ve ayarlanabilir askısıyla gün boyu konfor sağlayan, %100 el işçiliğiyle üretilmiş minimal deri çanta."
+            },
+            {
+                id: 18,
+                name: "Siyah Timsah Dokulu Mini El & Zincir Çantası",
+                category: "Ayakkabı & Çanta",
+                subcategory: "Çanta",
+                color: "Siyah",
+                price: 1550,
+                oldPrice: 1800,
+                badge: "İndirim",
+                sizes: ["Standart"],
+                fabric: "%100 Hakiki Deri • Çıkarılabilir altın zincir askı.",
+                image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80",
+                description: "Gece davetleri ve şehir buluşmaları için tasarlanan, altın zincir detaylı ve timsah dokulu şık mini çanta."
+            },
+            {
+                id: 37,
+                name: "Siyah Rugan Sivri Burun Klasik Stiletto",
+                category: "Ayakkabı & Çanta",
+                subcategory: "Topuklu Ayakkabı",
+                color: "Siyah",
+                price: 1790,
+                oldPrice: 2100,
+                badge: "Çok Satan",
+                sizes: ["36", "37", "38", "39", "40"],
+                fabric: "%100 Hakiki Deri • 8.5 cm dengeli ince topuk, ortopedik ped.",
+                image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80",
+                description: "İç tabanındaki özel yumuşak yastıklama teknolojisiyle saatlerce ayakta kalsanız dahi konfor sunan zamansız siyah stiletto."
+            },
+            {
+                id: 38,
+                name: "Altın Tokalı Hakiki Deri Siyah Loafer",
+                category: "Ayakkabı & Çanta",
+                subcategory: "Günlük & Bot",
+                color: "Siyah",
+                price: 1690,
+                oldPrice: null,
+                badge: "Yeni Sezon",
+                sizes: ["36", "37", "38", "39", "40"],
+                fabric: "%100 Yumuşak Dana Derisi • Esnek kaymaz kauçuk taban.",
+                image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=700&q=80",
+                description: "Ofis stilinin ve günlük şıklığın vazgeçilmezi olan, ayak formuna hızla uyum sağlayan altın aksesuarlı klasik deri loafer."
+            },
+            {
+                id: 39,
+                name: "Bej Süet Bilekte Sivri Burun Topuklu Bot",
+                category: "Ayakkabı & Çanta",
+                subcategory: "Günlük & Bot",
+                color: "Bej",
+                price: 2190,
+                oldPrice: 2550,
+                badge: "Fırsat",
+                sizes: ["36", "37", "38", "39", "40"],
+                fabric: "%100 Hakiki Süet Deri • 6 cm rahat blok topuk.",
+                image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80",
+                description: "Midi etekler, elbiseler ve jeanlerle kusursuz uyum yakalayan, sıcak bej tonunda zarif blok topuklu deri bot."
+            },
+            {
+                id: 40,
+                name: "Şampanya Altın Pileli Gece Portföyü (Clutch)",
+                category: "Ayakkabı & Çanta",
+                subcategory: "Çanta",
+                color: "Altın",
+                price: 1190,
+                oldPrice: null,
+                badge: "Davet Seçkisi",
+                sizes: ["Standart"],
+                fabric: "İpek Saten Dış Yüzey • Mıknatıslı gizli kapak.",
+                image: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=700&q=80",
+                description: "Abiye ve gece elbiselerinizi tamamlayan, elde taşınabilen veya gizli zinciriyle omuza takılabilen zarif saten portföy çanta."
+            },
+            {
+                id: 41,
+                name: "Bej Taş Detaylı Slingback Arkası Açık Topuklu",
+                category: "Ayakkabı & Çanta",
+                subcategory: "Topuklu Ayakkabı",
+                color: "Bej",
+                price: 1750,
+                oldPrice: null,
+                badge: "Yeni Sezon",
+                sizes: ["36", "37", "38", "39"],
+                fabric: "%100 Hakiki Deri • 5.5 cm kitten topuk.",
+                image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=80",
+                description: "Kısa topuk boyu ve bileği saran elastik bandıyla hem düğünlerde hem iş toplantılarında zarafet ve rahatlığı birleştiren tasarım."
+            },
+
+            // ==========================================
+            // 6. AKSESUAR & TAKI (7 Ürün)
+            // ==========================================
+            {
+                id: 8,
+                name: "24K Altın Kaplama Vintage Küpe Seti",
+                category: "Aksesuar & Takı",
+                subcategory: "Takı & Saat",
+                color: "Altın",
+                price: 640,
+                oldPrice: 790,
+                badge: "Fırsat",
+                sizes: ["Standart"],
+                fabric: "925 Ayar Gümüş üzeri 24K Altın Kaplama • Nikel içermez.",
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80",
+                description: "Kararmaya dayanıklı 24 ayar altın kaplama, antialerjik yapısı ve heykelsi formuyla en sade kombinlerinize bile lüks bir dokunuş ekler."
+            },
+            {
+                id: 19,
+                name: "%100 Saf Bursa İpeği Desenli Eşarp",
+                category: "Aksesuar & Takı",
+                subcategory: "Eşarp & Şal",
+                color: "Bej",
+                price: 880,
+                oldPrice: null,
+                badge: "Yeni Sezon",
+                sizes: ["Standart"],
+                fabric: "%100 Bursa İpeği (90x90 cm) • El kıvırması kenarlar.",
+                image: "https://images.unsplash.com/photo-1584030373081-f37b7bb4fa8e?auto=format&fit=crop&w=700&q=80",
+                description: "Boyunda, saçta veya çanta sapında kullanabileceğiniz, CevahirStyle özel illüstrasyon baskılı %100 saf ipek eşarp."
+            },
+            {
+                id: 20,
+                name: "Altın Tokalı İtalyan Deri Kemer",
+                category: "Aksesuar & Takı",
+                subcategory: "Kemer & Gözlük",
+                color: "Siyah",
+                price: 690,
+                oldPrice: null,
+                badge: "Çok Satan",
+                sizes: ["S", "M", "L"],
+                fabric: "%100 Hakiki Deri • Pirinç döküm mat altın toka.",
+                image: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=700&q=80",
+                description: "Elbise, blazer ceket ve yüksek bel pantolonların bel hattını zarifçe vurgulayan zamansız deri kemer."
+            },
+            {
+                id: 42,
+                name: "İnci ve 24K Altın Kaplama Katmanlı Kolye",
+                category: "Aksesuar & Takı",
+                subcategory: "Takı & Saat",
+                color: "Altın",
+                price: 750,
+                oldPrice: 890,
+                badge: "İndirim",
+                sizes: ["Standart"],
+                fabric: "Doğal Tatlı Su İncisi & 24K Altın Kaplama Zincir.",
+                image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+                description: "Gerçek tatlı su incisinin doğal parlaklığını modern altın zincirle buluşturan, V yaka ve gömleklerle muhteşem duran kolye."
+            },
+            {
+                id: 43,
+                name: "Kaplumbağa Kabuğu Desenli UV400 Güneş Gözlüğü",
+                category: "Aksesuar & Takı",
+                subcategory: "Kemer & Gözlük",
+                color: "Kahve",
+                price: 1150,
+                oldPrice: null,
+                badge: "Yeni Sezon",
+                sizes: ["Standart"],
+                fabric: "El Yapımı İtalyan Asetat Çerçeve • Polarize UV400 Cam.",
+                image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80",
+                description: "Yüz hatlarını yumuşatan ikonik cat-eye formu ve yüksek UV korumalı camlarıyla dört mevsim stilinizi tamamlayan güneş gözlüğü."
+            },
+            {
+                id: 44,
+                name: "Kaşmir & Yün Karışımlı Ekru Lüks Şal",
+                category: "Aksesuar & Takı",
+                subcategory: "Eşarp & Şal",
+                color: "Beyaz",
+                price: 940,
+                oldPrice: 1120,
+                badge: "Fırsat",
+                sizes: ["Standart"],
+                fabric: "%70 Yün, %30 Kaşmir (70x200 cm) • İnce püskül detaylı.",
+                image: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=700&q=80",
+                description: "Kabanların üzerine omuz şalı olarak atabileceğiniz, bulut hafifliğinde ve sıcacık tutan kaşmir karışımlı şal."
+            },
+            {
+                id: 45,
+                name: "Minimalist Altın Hasır Kordonlu Kadın Kol Saati",
+                category: "Aksesuar & Takı",
+                subcategory: "Takı & Saat",
+                color: "Altın",
+                price: 1890,
+                oldPrice: 2250,
+                badge: "Editör Seçimi",
+                sizes: ["Standart"],
+                fabric: "Paslanmaz Çelik Kasa • Japon Quartz Mekanizma, 3 ATM Su Geçirmez.",
+                image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=80",
+                description: "İnce dikdörtgen kadranı ve bileği zarifçe saran altın hasır kordonuyla bilekliklerinizle kusursuz uyum sağlayan klasik kol saati."
+            }
+        ];
+
+        // 2. Uygulama Durumu (State)
+        let currentPage = 'Ana Sayfa';
+        let selectedSubcategory = 'Tümü';
+        let searchQuery = '';
+        let selectedSizeFilter = 'Tümü';
+        let selectedColorFilter = 'Tümü';
+        let selectedPriceRange = 'all';
+        let currentSort = 'featured';
+        let selectedSizes = {}; // Her ürün kartı için seçili bedeni/numarayı tutar
+        let cart = []; // { productId, size, quantity }
+        let wishlist = [1, 21, 37]; // Başlangıçta 3 örnek ürün favorilerde
+        let discountRate = 0;
+
+        const FREE_SHIPPING_THRESHOLD = 2000;
+        const SHIPPING_COST = 79;
+
+        // Varsayılan bedenleri/numaraları ata
+        products.forEach(p => {
+            selectedSizes[p.id] = p.sizes.includes('M') ? 'M' : (p.sizes.includes('38') ? '38' : p.sizes[0]);
+        });
+
+        function formatPrice(amount) {
+            return Math.round(amount).toLocaleString('tr-TR') + ' ₺';
+        }
+
+        // Alt kategori çiplerini oluştur
+        function renderSubcategoryChips() {
+            const bar = document.getElementById('subcategory-bar');
+            const meta = categoryMeta[currentPage];
+            if (!meta || !meta.subcategories) {
+                bar.innerHTML = '';
+                return;
+            }
+
+            bar.innerHTML = meta.subcategories.map(sub => {
+                const isActive = selectedSubcategory === sub;
+                return `
+                    <button 
+                        onclick="filterBySubcategory('${sub}')"
+                        class="shrink-0 px-4 py-2 rounded-full text-xs font-semibold border transition-all ${isActive ? 'bg-brand-gold text-white border-brand-gold shadow-xs' : 'bg-white text-brand-charcoal border-stone-200 hover:border-brand-gold'}"
+                    >
+                        ${sub}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function filterBySubcategory(sub) {
+            selectedSubcategory = sub;
+            renderSubcategoryChips();
+            renderProducts();
+        }
+
+        // 3. Sayfa Geçiş Yönetimi (Ana Sayfa vs 6 Kategori Sayfası)
+        function navigateTo(pageName) {
+            currentPage = pageName;
+            selectedSubcategory = 'Tümü';
+
+            const homeShowcase = document.getElementById('home-showcase');
+            const categoryBanner = document.getElementById('category-page-banner');
+            const titleLabel = document.getElementById('collection-title');
+
+            if (pageName === 'Ana Sayfa') {
+                homeShowcase.classList.remove('hidden');
+                categoryBanner.classList.add('hidden');
+                titleLabel.textContent = 'Tüm Koleksiyon (45 Parça)';
+            } else {
+                homeShowcase.classList.add('hidden');
+                categoryBanner.classList.remove('hidden');
+
+                const meta = categoryMeta[pageName];
+                if (meta) {
+                    document.getElementById('cat-breadcrumb').textContent = pageName;
+                    document.getElementById('cat-banner-tag').textContent = meta.tag;
+                    document.getElementById('cat-banner-title').textContent = meta.title;
+                    document.getElementById('cat-banner-desc').textContent = meta.desc;
+                    document.getElementById('cat-banner-img').src = meta.bannerImage;
+                }
+                titleLabel.textContent = `${pageName} Seçkisi`;
+            }
+
+            // Masaüstü aktif link stili
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.page === pageName) {
+                    btn.classList.add('text-brand-charcoal', 'border-brand-gold');
+                    btn.classList.remove('border-transparent');
+                } else {
+                    btn.classList.remove('text-brand-charcoal', 'border-brand-gold');
+                    btn.classList.add('border-transparent');
+                }
+            });
+
+            // Mobil aktif link stili
+            document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+                if (btn.dataset.page === pageName) {
+                    btn.classList.add('bg-brand-charcoal', 'text-white');
+                    btn.classList.remove('bg-brand-sand', 'text-brand-charcoal');
+                } else {
+                    btn.classList.remove('bg-brand-charcoal', 'text-white');
+                    btn.classList.add('bg-brand-sand', 'text-brand-charcoal');
+                }
+            });
+
+            renderSubcategoryChips();
+            renderProducts();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Beden, Renk ve Fiyat Filtre Fonksiyonları
+        function filterBySize(size) {
+            selectedSizeFilter = size;
+            document.querySelectorAll('.size-filter-btn').forEach(btn => {
+                if (btn.dataset.sizeFilter === size) {
+                    btn.classList.add('bg-brand-charcoal', 'text-white');
+                    btn.classList.remove('bg-brand-cream', 'text-brand-charcoal');
+                } else {
+                    btn.classList.remove('bg-brand-charcoal', 'text-white');
+                    btn.classList.add('bg-brand-cream', 'text-brand-charcoal');
+                }
+            });
+            renderProducts();
+        }
+
+        function filterByColor(color) {
+            selectedColorFilter = color;
+            document.querySelectorAll('.color-filter-btn').forEach(btn => {
+                if (btn.dataset.colorFilter === color) {
+                    btn.classList.add('bg-brand-charcoal', 'text-white', 'border-brand-charcoal');
+                    btn.classList.remove('bg-brand-cream', 'text-brand-charcoal');
+                } else {
+                    btn.classList.remove('bg-brand-charcoal', 'text-white', 'border-brand-charcoal');
+                    btn.classList.add('bg-brand-cream', 'text-brand-charcoal');
+                }
+            });
+            renderProducts();
+        }
+
+        function filterByPrice(range) {
+            selectedPriceRange = range;
+            renderProducts();
+        }
+
+        function resetAllFilters() {
+            searchQuery = '';
+            currentSort = 'featured';
+            selectedSubcategory = 'Tümü';
+            selectedPriceRange = 'all';
+            document.getElementById('search-input').value = '';
+            document.getElementById('mobile-search-input').value = '';
+            document.getElementById('sort-select').value = 'featured';
+            document.getElementById('price-filter-select').value = 'all';
+            filterBySize('Tümü');
+            filterByColor('Tümü');
+            renderSubcategoryChips();
+            renderProducts();
+        }
+
+        // 4. Ürünleri Ekrana Çizme
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('product-count');
+
+            // Çoklu Kriter Filtreleme
+            let filtered = products.filter(p => {
+                const matchPage = currentPage === 'Ana Sayfa' || p.category === currentPage;
+                const matchSub = selectedSubcategory === 'Tümü' || p.subcategory === selectedSubcategory;
+                const matchSize = selectedSizeFilter === 'Tümü' || p.sizes.includes(selectedSizeFilter);
+                const matchColor = selectedColorFilter === 'Tümü' || p.color === selectedColorFilter;
+                
+                let matchPrice = true;
+                if (selectedPriceRange !== 'all') {
+                    const [minP, maxP] = selectedPriceRange.split('-').map(Number);
+                    matchPrice = p.price >= minP && p.price <= maxP;
+                }
+
+                const q = searchQuery.toLowerCase();
+                const matchSearch = p.name.toLowerCase().includes(q) || 
+                                    p.category.toLowerCase().includes(q) ||
+                                    p.subcategory.toLowerCase().includes(q) ||
+                                    p.color.toLowerCase().includes(q);
+                return matchPage && matchSub && matchSize && matchColor && matchPrice && matchSearch;
+            });
+
+            // Sıralama
+            if (currentSort === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            countLabel.textContent = `${filtered.length} ürün listeleniyor`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const activeSize = selectedSizes[product.id];
+                const isFav = wishlist.includes(product.id);
+                const sizeLabelText = product.sizes.includes('36') ? 'Numara:' : 'Beden:';
+
+                return `
+                <article class="group bg-white rounded-3xl border border-stone-200/70 overflow-hidden shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <!-- Ürün Görseli -->
+                    <div class="relative aspect-[3/4] overflow-hidden bg-brand-sand">
+                        <img 
+                            src="${product.image}" 
+                            alt="${product.name}" 
+                            onerror="this.src='https://placehold.co/600x800/F2EDE4/1C1B19?text=${encodeURIComponent(product.name)}'"
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        >
+                        
+                        ${product.badge ? `
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide shadow-xs ${product.badge === 'İndirim' || product.badge === 'Fırsat' ? 'bg-brand-terracotta text-white' : 'bg-brand-charcoal text-white'}">
+                                ${product.badge}
+                            </span>
+                        ` : ''}
+
+                        <!-- Favori Kalp Butonu -->
+                        <button 
+                            onclick="toggleWishlist(${product.id})"
+                            aria-label="Favorilere Ekle"
+                            class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 backdrop-blur-xs hover:bg-white flex items-center justify-center shadow-sm transition-transform active:scale-90"
+                        >
+                            <svg class="w-4 h-4 ${isFav ? 'text-brand-terracotta fill-brand-terracotta' : 'text-brand-charcoal'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </button>
+
+                        <!-- Hızlı İncele Butonu -->
+                        <button 
+                            onclick="openQuickView(${product.id})"
+                            class="absolute bottom-3.5 left-3.5 right-3.5 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md text-brand-charcoal hover:bg-brand-charcoal hover:text-white text-xs font-semibold shadow-md opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200"
+                        >
+                            Hızlı İncele & Kumaş Detayı
+                        </button>
+                    </div>
+
+                    <!-- Ürün Bilgileri -->
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <p class="text-[11px] font-semibold text-brand-gold uppercase tracking-wider">${product.subcategory}</p>
+                                <span class="text-[11px] text-brand-muted">${product.color}</span>
+                            </div>
+                            <h3 onclick="openQuickView(${product.id})" class="font-serif text-lg font-semibold text-brand-charcoal mt-1 cursor-pointer hover:text-brand-gold transition-colors line-clamp-1">
+                                ${product.name}
+                            </h3>
+                            <div class="flex items-center gap-2 mt-1.5">
+                                <span class="text-base font-bold text-brand-charcoal">${formatPrice(product.price)}</span>
+                                ${product.oldPrice ? `<span class="text-xs text-brand-muted line-through">${formatPrice(product.oldPrice)}</span>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 pt-2 border-t border-stone-100">
+                            <!-- Beden / Numara Seçimi -->
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-xs text-brand-muted">${sizeLabelText}</span>
+                                <div class="flex flex-wrap items-center gap-1">
+                                    ${product.sizes.map(size => `
+                                        <button 
+                                            onclick="selectCardSize(${product.id}, '${size}')"
+                                            class="px-2 py-0.5 rounded-md text-[11px] font-semibold border transition-all ${activeSize === size ? 'bg-brand-charcoal text-white border-brand-charcoal' : 'bg-brand-cream text-brand-charcoal border-stone-200 hover:border-brand-gold'}"
+                                        >
+                                            ${size}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Sepete Ekle Butonu -->
+                            <button 
+                                onclick="addToCart(${product.id}, selectedSizes[${product.id}])"
+                                class="w-full py-3 rounded-2xl bg-brand-sand hover:bg-brand-charcoal text-brand-charcoal hover:text-white font-semibold text-xs tracking-wide transition-colors flex items-center justify-center gap-2 active:scale-98"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                </svg>
+                                <span>Sepete Ekle</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function selectCardSize(productId, size) {
+            selectedSizes[productId] = size;
+            renderProducts();
+        }
+
+        function handleSearch(value) {
+            searchQuery = value;
+            const desktopInput = document.getElementById('search-input');
+            const mobileInput = document.getElementById('mobile-search-input');
+            if (desktopInput && desktopInput.value !== value) desktopInput.value = value;
+            if (mobileInput && mobileInput.value !== value) mobileInput.value = value;
+            renderProducts();
+        }
+
+        function handleSort(value) {
+            currentSort = value;
+            renderProducts();
+        }
+
+        // 5. Favoriler (Wishlist) İşlemleri
+        function toggleWishlist(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const idx = wishlist.indexOf(productId);
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                showToast(`"${product.name}" favorilerden çıkarıldı.`);
+            } else {
+                wishlist.push(productId);
+                showToast(`"${product.name}" favorilerinize eklendi!`);
+            }
+            updateWishlistUI();
+            renderProducts();
+        }
+
+        function updateWishlistUI() {
+            const badge = document.getElementById('wishlist-badge');
+            const drawerCount = document.getElementById('wishlist-drawer-count');
+            const container = document.getElementById('wishlist-items-container');
+
+            drawerCount.textContent = `${wishlist.length} Ürün`;
+            if (wishlist.length > 0) {
+                badge.textContent = wishlist.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            if (wishlist.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-brand-sand text-brand-gold flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-xl font-semibold text-brand-charcoal">Favori Listeniz Boş</h4>
+                            <p class="text-xs text-brand-muted mt-1 max-w-xs">Beğendiğiniz ürünlerin üzerindeki kalp ikonuna tıklayarak listenize ekleyebilirsiniz.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = wishlist.map(id => {
+                const p = products.find(item => item.id === id);
+                if (!p) return '';
+                const defaultSize = selectedSizes[p.id] || p.sizes[0];
+                return `
+                    <div class="flex gap-4 bg-brand-cream/70 p-3 rounded-2xl border border-stone-200/70">
+                        <img src="${p.image}" alt="${p.name}" class="w-20 h-24 rounded-xl object-cover shrink-0 bg-brand-sand">
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <span class="text-[11px] text-brand-gold font-semibold uppercase">${p.category}</span>
+                                    <h4 class="font-serif text-sm font-semibold text-brand-charcoal leading-snug">${p.name}</h4>
+                                    <p class="text-sm font-bold text-brand-charcoal mt-1">${formatPrice(p.price)}</p>
+                                </div>
+                                <button onclick="toggleWishlist(${p.id})" class="text-stone-400 hover:text-brand-terracotta">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <button onclick="addToCart(${p.id}, '${defaultSize}'); toggleWishlistDrawer(false); toggleCart(true);" class="w-full py-2 rounded-xl bg-brand-charcoal hover:bg-brand-gold text-white text-xs font-semibold transition-colors">
+                                Sepete Taşı (${defaultSize})
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleWishlistDrawer(open) {
+            const drawer = document.getElementById('wishlist-drawer');
+            const overlay = document.getElementById('wishlist-overlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // 6. Hızlı İncele (Quick View) Modalı
+        let quickViewSelectedSize = 'S';
+
+        function openQuickView(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            quickViewSelectedSize = selectedSizes[product.id] || product.sizes[0];
+            const modal = document.getElementById('quick-view-modal');
+            const content = document.getElementById('quick-view-content');
+            const sizeHeading = product.sizes.includes('36') ? 'Ayakkabı Numarası Seçiniz' : 'Beden Seçiniz';
+
+            content.innerHTML = `
+                <div class="bg-brand-sand aspect-[4/4.5] md:aspect-auto h-full">
+                    <img 
+                        src="${product.image}" 
+                        alt="${product.name}" 
+                        onerror="this.src='https://placehold.co/600x800/F2EDE4/1C1B19?text=${encodeURIComponent(product.name)}'"
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">${product.category} / ${product.subcategory}</span>
+                            <span class="text-stone-300">•</span>
+                            <span class="text-xs text-brand-muted">Renk: ${product.color}</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-brand-charcoal">${product.name}</h3>
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl font-bold text-brand-charcoal">${formatPrice(product.price)}</span>
+                            ${product.oldPrice ? `<span class="text-sm text-brand-muted line-through">${formatPrice(product.oldPrice)}</span>` : ''}
+                        </div>
+                        <p class="text-sm text-brand-muted leading-relaxed pt-1">
+                            ${product.description}
+                        </p>
+                        <div class="bg-brand-cream p-3 rounded-xl border border-stone-200/80 text-xs text-brand-charcoal">
+                            <span class="font-bold text-brand-gold block mb-0.5">Materyal & Bakım Bilgisi:</span>
+                            ${product.fabric}
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 pt-4 border-t border-stone-200">
+                        <div>
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-brand-charcoal mb-2">${sizeHeading}</span>
+                            <div class="flex flex-wrap gap-2" id="qv-size-buttons">
+                                ${product.sizes.map(size => `
+                                    <button 
+                                        onclick="selectQuickViewSize('${size}', this)"
+                                        class="qv-size-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${quickViewSelectedSize === size ? 'bg-brand-charcoal text-white border-brand-charcoal' : 'bg-white text-brand-charcoal border-stone-300 hover:border-brand-gold'}"
+                                    >
+                                        ${size}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <button 
+                            onclick="addToCart(${product.id}, quickViewSelectedSize); closeQuickView();"
+                            class="w-full py-4 rounded-full bg-brand-charcoal hover:bg-brand-gold text-white font-semibold text-sm tracking-wide transition-all shadow-lg"
+                        >
+                            Sepete Ekle — ${formatPrice(product.price)}
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function selectQuickViewSize(size, btnEl) {
+            quickViewSelectedSize = size;
+            document.querySelectorAll('.qv-size-btn').forEach(b => {
+                b.classList.remove('bg-brand-charcoal', 'text-white', 'border-brand-charcoal');
+                b.classList.add('bg-white', 'text-brand-charcoal', 'border-stone-300');
+            });
+            btnEl.classList.add('bg-brand-charcoal', 'text-white', 'border-brand-charcoal');
+            btnEl.classList.remove('bg-white', 'text-brand-charcoal', 'border-stone-300');
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quick-view-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 7. Sepet ve Kupon İşlemleri
+        function applyCoupon() {
+            const input = document.getElementById('coupon-input');
+            const feedback = document.getElementById('coupon-feedback');
+            const code = input.value.trim().toUpperCase();
+
+            if (code === 'CEVAHIR10') {
+                discountRate = 0.10;
+                feedback.textContent = '✓ CEVAHIR10 kodu uygulandı (%10 indirim)!';
+                feedback.classList.remove('hidden', 'text-brand-terracotta');
+                feedback.classList.add('text-emerald-700');
+                updateCartUI();
+            } else {
+                discountRate = 0;
+                feedback.textContent = 'Geçersiz kupon kodu. Örnek kod: CEVAHIR10';
+                feedback.classList.remove('hidden', 'text-emerald-700');
+                feedback.classList.add('text-brand-terracotta');
+                updateCartUI();
+            }
+        }
+
+        function addToCart(productId, size) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingIndex = cart.findIndex(item => item.productId === productId && item.size === size);
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += 1;
+            } else {
+                cart.push({ productId, size, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${product.name}" (${size}) sepete eklendi!`);
+        }
+
+        function updateQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const drawerCount = document.getElementById('drawer-item-count');
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalItems;
+            drawerCount.textContent = `${totalItems} Ürün`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-brand-sand text-brand-gold flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-xl font-semibold text-brand-charcoal">Sepetiniz Şu An Boş</h4>
+                            <p class="text-xs text-brand-muted mt-1 max-w-xs">Yeni sezon koleksiyonumuzdaki eşsiz parçaları keşfederek alışverişe başlayabilirsiniz.</p>
+                        </div>
+                        <button onclick="toggleCart(false)" class="px-6 py-2.5 rounded-full bg-brand-charcoal text-white text-xs font-semibold hover:bg-brand-gold transition-colors">
+                            Alışverişe Başla
+                        </button>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+                updateShippingProgress(0);
+                return;
+            }
+
+            footer.classList.remove('hidden');
+
+            let subtotal = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                const product = products.find(p => p.id === item.productId);
+                const itemTotal = product.price * item.quantity;
+                subtotal += itemTotal;
+                const sizeText = product.sizes.includes('36') ? 'No' : 'Beden';
+
+                return `
+                <div class="flex gap-4 bg-brand-cream/60 p-3 rounded-2xl border border-stone-200/70">
+                    <img 
+                        src="${product.image}" 
+                        alt="${product.name}" 
+                        onerror="this.src='https://placehold.co/200x250/F2EDE4/1C1B19?text=Urun'"
+                        class="w-20 h-24 rounded-xl object-cover shrink-0 bg-brand-sand"
+                    >
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div class="flex justify-between items-start gap-2">
+                            <div>
+                                <h4 class="font-serif text-sm font-semibold text-brand-charcoal leading-snug">${product.name}</h4>
+                                <span class="inline-block text-xs text-brand-muted mt-0.5">${sizeText}: <strong class="text-brand-charcoal">${item.size}</strong></span>
+                            </div>
+                            <button onclick="removeFromCart(${idx})" title="Ürünü Kaldır" class="text-stone-400 hover:text-brand-terracotta transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <div class="flex items-center border border-stone-300 rounded-lg bg-white">
+                                <button onclick="updateQuantity(${idx}, -1)" class="px-2.5 py-1 text-xs font-bold hover:bg-stone-100 rounded-l-lg">-</button>
+                                <span class="px-2.5 py-1 text-xs font-semibold">${item.quantity}</span>
+                                <button onclick="updateQuantity(${idx}, 1)" class="px-2.5 py-1 text-xs font-bold hover:bg-stone-100 rounded-r-lg">+</button>
+                            </div>
+                            <span class="text-sm font-bold text-brand-charcoal">${formatPrice(itemTotal)}</span>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            const discountAmount = subtotal * discountRate;
+            const discountedSubtotal = subtotal - discountAmount;
+            const shipping = discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+            const total = discountedSubtotal + shipping;
+
+            document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
+            const discountRow = document.getElementById('discount-row');
+            if (discountRate > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('cart-discount').textContent = '-' + formatPrice(discountAmount);
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            document.getElementById('cart-shipping').innerHTML = shipping === 0 
+                ? '<span class="text-emerald-700 font-semibold">Ücretsiz</span>' 
+                : formatPrice(shipping);
+            document.getElementById('cart-total').textContent = formatPrice(total);
+
+            updateShippingProgress(discountedSubtotal);
+        }
+
+        function updateShippingProgress(subtotal) {
+            const textEl = document.getElementById('shipping-text');
+            const barEl = document.getElementById('shipping-bar');
+            const percentage = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+            barEl.style.width = `${percentage}%`;
+
+            if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+                textEl.innerHTML = 'Tebrikler! Siparişiniz <span class="font-bold text-emerald-700">Ücretsiz Kargo</span> hakkı kazandı.';
+            } else {
+                const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+                textEl.innerHTML = `Ücretsiz kargo için <span class="font-bold text-brand-gold">${formatPrice(remaining)}</span> daha ürün ekleyin!`;
+            }
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // 8. Ödeme (Checkout) Adımı
+        function openCheckout() {
+            if (cart.length === 0) return;
+            toggleCart(false);
+
+            const modal = document.getElementById('checkout-modal');
+            const formView = document.getElementById('checkout-form-view');
+            const successView = document.getElementById('order-success-view');
+            const recapContainer = document.getElementById('checkout-items-recap');
+
+            formView.classList.remove('hidden');
+            successView.classList.add('hidden');
+
+            let subtotal = 0;
+            recapContainer.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.productId);
+                const lineTotal = product.price * item.quantity;
+                subtotal += lineTotal;
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-white p-2.5 rounded-xl border border-stone-200/70">
+                        <div class="flex items-center gap-2.5">
+                            <img src="${product.image}" alt="${product.name}" class="w-11 h-14 rounded-lg object-cover bg-brand-sand">
+                            <div>
+                                <p class="text-xs font-semibold text-brand-charcoal line-clamp-1">${product.name}</p>
+                                <p class="text-[11px] text-brand-muted">Beden/No: ${item.size} • Adet: ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-brand-charcoal shrink-0">${formatPrice(lineTotal)}</span>
+                    </div>
+                `;
+            }).join('');
+
+            const discountAmount = subtotal * discountRate;
+            const discountedSubtotal = subtotal - discountAmount;
+            const shipping = discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+            const total = discountedSubtotal + shipping;
+
+            document.getElementById('checkout-subtotal').textContent = formatPrice(subtotal);
+            const chkDiscountRow = document.getElementById('checkout-discount-row');
+            if (discountRate > 0) {
+                chkDiscountRow.classList.remove('hidden');
+                document.getElementById('checkout-discount').textContent = '-' + formatPrice(discountAmount);
+            } else {
+                chkDiscountRow.classList.add('hidden');
+            }
+
+            document.getElementById('checkout-shipping').textContent = shipping === 0 ? 'Ücretsiz' : formatPrice(shipping);
+            document.getElementById('checkout-total').textContent = formatPrice(total);
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function processOrder(event) {
+            event.preventDefault();
+            const randomOrderNum = '#CVS-' + Math.floor(10000 + Math.random() * 90000);
+            document.getElementById('order-number').textContent = randomOrderNum;
+
+            document.getElementById('checkout-form-view').classList.add('hidden');
+            document.getElementById('order-success-view').classList.remove('hidden');
+
+            cart = [];
+            discountRate = 0;
+            updateCartUI();
+        }
+
+        function finishAndReset() {
+            closeCheckout();
+            navigateTo('Ana Sayfa');
+        }
+
+        function handleNewsletter(event) {
+            event.preventDefault();
+            event.target.reset();
+            showToast('CevahirStyle bültenine başarıyla abone oldunuz!');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Sayfa Yüklendiğinde Başlat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSubcategoryChips();
+            renderProducts();
+            updateCartUI();
+            updateWishlistUI();
+        });
+    </script>
+</body>
+</html>
